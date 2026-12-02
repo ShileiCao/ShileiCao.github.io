@@ -101,12 +101,13 @@
     /* 论文配图 */
     .pub-thumb[data-astro-cid-oqb7pjrz] {
     width: 100%;
-    height: 100%;
+    height: auto;
     border-radius: 0;
     display: block;
 
     border: none !important;            /* 👈 强制去掉图片自己的边框 */
-    object-fit: contain !important;     /* 保持图片比例 */
+    object-fit: fill !important;        /* 拉伸图片以填满区域 */
+    object-position: center top;
     background: transparent;            /* 图片本身不需要底色了 */
 
     border-radius: 2px;
@@ -164,10 +165,17 @@
     /* 徽章容器行 */
     .pub-row[data-astro-cid-oqb7pjrz] {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between; /* 左侧放会议级别，右侧放方向标签 */
     gap: 12px;
     margin-top: 10px;
+    }
+
+    .pub-row[data-astro-cid-oqb7pjrz] > div:first-child:not(.pub-links) {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
     }
 
     /* 会议级别徽章 (如 CCF-A) */
@@ -212,9 +220,13 @@
     /* 链接行容器 */
     .pub-links[data-astro-cid-oqb7pjrz] {
     margin-top: 8px;
+    margin-left: auto;
     font-size: 15px;
     display: flex;
+    flex: 0 0 auto; /* 空间不足时整组换行 */
+    max-width: 100%;
     flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
     gap: 0;
     }
@@ -451,7 +463,7 @@
     .pub-thumb-container[data-astro-cid-oqb7pjrz] {
         position: relative;
         width: 100%;
-        height: 100%;
+        height: auto;
         display: block; /* 确保容器和图片一样大 */
 
         /* 🎨 魔法在这里：去掉边框，加上柔和的阴影 */
@@ -490,6 +502,22 @@
         z-index: 10;             /* 保证它浮在图片最上层 */
         box-shadow: 2px 2px 5px rgba(0,0,0,0.2); /* 加一点阴影更有立体感 */
         letter-spacing: 0.5px;
+    }
+
+    @media (min-width: 901px) {
+        /* 由右侧文字决定行高，左侧图片区域同步拉伸 */
+        .pub-thumb-container[data-astro-cid-oqb7pjrz] {
+            align-self: stretch;
+            min-height: 0;
+        }
+
+        .pub-thumb[data-astro-cid-oqb7pjrz] {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            width: calc(100% - 12px);
+            height: calc(100% - 12px);
+        }
     }
 
     @media (max-width: 900px) {
@@ -540,7 +568,7 @@
 <aside class="sidebar"> 
   <section class="profile"> 
     <img src="/images/shilei.jpg" alt="Shilei Cao"> 
-    <p class="rh-p-contact"> 🧑‍🎓 2<sup>nd</sup> Year Master Student @ SYSU</p> 
+    <p class="rh-p-contact"> 🧑‍🎓 3<sup>nd</sup> Year Master Student @ SYSU</p> 
     <p class="rh-p-contact"> 📮 caoshlei@mail2.sysu.edu.cn</p>
     <div class="social-icons"> 
       <a href="mailto:caoshlei@mail2.sysu.edu.cn" target="_blank"> 
@@ -891,9 +919,9 @@ I will be joining the <a href="https://www.thuhpgc.net/" target="_blank" rel="no
         </div>
 
         <div class="pub-links" style="margin-top: 0;" data-astro-cid-oqb7pjrz> 
-            <!-- <a class="pub-link" href="https://openreview.net/forum?id=eFExhM3tKr" target="_blank" rel="noopener" data-astro-cid-oqb7pjrz> 
+            <a class="pub-link" href="https://ieeexplore.ieee.org/document/11791864" target="_blank" rel="noopener" data-astro-cid-oqb7pjrz> 
             <img class="pub-link-icon" src="/icons/link.png" alt="" aria-hidden="true" data-astro-cid-oqb7pjrz> <span data-astro-cid-oqb7pjrz>Link</span> 
-            </a>  -->
+            </a> 
             <a class="pub-link" href="/papers/uaa.pdf" target="_blank" rel="noopener" data-astro-cid-oqb7pjrz> 
             <img class="pub-link-icon" src="/icons/pdf.svg" alt="" aria-hidden="true" data-astro-cid-oqb7pjrz> <span data-astro-cid-oqb7pjrz>PDF</span> 
             </a>
@@ -1101,6 +1129,30 @@ I will be joining the <a href="https://www.thuhpgc.net/" target="_blank" rel="no
 
     <h3 class="rh-h3" style="font-size: 18px; margin-top: 0.3rem; margin-bottom: 1rem;">Co-Author</h3>
     <ul class="pub-list" data-astro-cid-oqb7pjrz>
+
+    <li class="pub-item" data-tags="Earth Science,LLM" data-astro-cid-oqb7pjrz>
+      <div class="pub-thumb-container" data-astro-cid-oqb7pjrz>
+          <span class="thumb-badge" data-astro-cid-oqb7pjrz>KDD</span>
+          <img class="pub-thumb" src="/papers/agcd.png" alt="AGCD framework thumbnail" loading="lazy" data-astro-cid-oqb7pjrz>
+      </div>
+      <div class="pub-body" data-astro-cid-oqb7pjrz>
+        <div class="pub-title" data-astro-cid-oqb7pjrz> <strong data-astro-cid-oqb7pjrz>AGCD: Agent-Guided Cross-modal Decoding for Weather Forecasting</strong> </div>
+        <div class="pub-meta" data-astro-cid-oqb7pjrz>
+          <span class="pub-authors" data-astro-cid-oqb7pjrz> <span data-astro-cid-oqb7pjrz>Jing Wu*</span>, <span data-astro-cid-oqb7pjrz>Yang Liu*</span>, <span data-astro-cid-oqb7pjrz>Lin Zhang*</span>, <span data-astro-cid-oqb7pjrz>Junbo Zeng</span>, <span data-astro-cid-oqb7pjrz>Jiabin Wang</span>, <span data-astro-cid-oqb7pjrz>Zi Ye</span>, <span data-astro-cid-oqb7pjrz>Guowen Li</span>, <span class="author-me" data-astro-cid-oqb7pjrz>Shilei Cao</span>, <span data-astro-cid-oqb7pjrz>Jiashun Cheng</span>, <span data-astro-cid-oqb7pjrz>Hong Cheng</span>, <span data-astro-cid-oqb7pjrz>Fang Wang</span>, <span data-astro-cid-oqb7pjrz>Yerong Feng</span>, <span data-astro-cid-oqb7pjrz>Yutong Lu</span>, <span data-astro-cid-oqb7pjrz>Haohuan Fu</span>, <span data-astro-cid-oqb7pjrz>Juepeng Zheng#</span></span>
+        </div>
+        <div class="pub-meta" data-astro-cid-oqb7pjrz> <span>ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)</span> </div>
+
+        <div class="pub-row" data-astro-cid-oqb7pjrz>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="venue-badge" data-astro-cid-oqb7pjrz>CCF-A</span>
+            <div class="pub-tags" style="margin-top: 0;" data-astro-cid-oqb7pjrz>
+              <span class="pub-tag" data-astro-cid-oqb7pjrz>Earth Science</span>
+              <span class="pub-tag" data-astro-cid-oqb7pjrz>LLM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
 
     <li class="pub-item" data-tags="Domain Adaptation" data-astro-cid-oqb7pjrz>
       <div class="pub-thumb-container" data-astro-cid-oqb7pjrz>
